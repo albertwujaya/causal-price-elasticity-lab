@@ -71,3 +71,7 @@ reports/                   generated report and figures
 - The data is simulated. The size of the OLS profit loss depends on the configured costs and baseline prices, and says nothing about a real market.
 - Standard errors assume independent store-weeks, which holds here by construction. Real panels usually need clustering by store.
 - `load_panel` validates external Parquet and CSV files, but the CLI only runs the simulated panel.
+
+## License
+
+[MIT](LICENSE)
