@@ -1,0 +1,39 @@
+random_seed: 42
+
+paths:
+  panel: data/synthetic/market_panel.parquet
+  reports: reports
+
+# Four substitutable coffee SKUs. Volumes are units per typical store-week at baseline prices.
+# Baseline markups sit near the profit optimum, so the pricing decision hinges on the elasticities.
+products:
+  - {id: house_blend,   unit_cost: 3.40, baseline_price: 8.00,  baseline_volume: 120, capacity: 165, margin_floor: 0.30}
+  - {id: dark_roast,    unit_cost: 3.90, baseline_price: 9.50,  baseline_volume: 95,  capacity: 125, margin_floor: 0.30}
+  - {id: single_origin, unit_cost: 5.90, baseline_price: 14.00, baseline_volume: 45,  capacity: 70,  margin_floor: 0.35}
+  - {id: cold_brew,     unit_cost: 1.90, baseline_price: 4.75,  baseline_volume: 80,  capacity: 110, margin_floor: 0.30}
+
+# elasticity[i][j] = d ln Q_i / d ln P_j
+elasticity:
+  - [-2.40, 0.45, 0.20, 0.15]
+  - [0.50, -2.20, 0.30, 0.15]
+  - [0.25, 0.40, -2.80, 0.20]
+  - [0.20, 0.15, 0.15, -1.60]
+
+market:
+  n_stores: 50
+  n_weeks: 104
+  demand_shock_sd: 0.20      # sd of the unobserved shock u_ist
+  demand_shock_corr: 0.30    # correlation of u_ist across products in a store-week
+  price_on_shock: 0.30       # d ln P / d u: the source of endogeneity
+  cost_shock_sd: 0.10        # sd of ln Z_ist, the instrument
+  cost_shock_corr: 0.20
+  cost_pass_through: 0.70    # d ln P / d ln Z: instrument strength
+  price_noise_sd: 0.02
+
+dml:
+  n_folds: 5
+
+optimization:
+  max_price_change: 0.20
+  n_starts: 12
+  frontier_points: 15
