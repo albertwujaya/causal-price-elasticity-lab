@@ -21,10 +21,10 @@ def _p(value: float) -> str:
 
 def recovery_table(summary: pd.DataFrame) -> str:
     return table(
-        ["Estimator", "Mean bias", "Own-price bias", "MAE", "RMSE", "95% CI coverage"],
+        ["Estimator", "Accuracy", "Mean bias", "Own-price bias", "MAE", "RMSE", "95% CI coverage"],
         [
-            [name, f"{r.bias:+.3f}", f"{r.own_bias:+.3f}", f"{r.mae:.3f}", f"{r.rmse:.3f}",
-             f"{r.coverage:.0%}"]
+            [name, f"{r.accuracy:.1%}", f"{r.bias:+.3f}", f"{r.own_bias:+.3f}", f"{r.mae:.3f}",
+             f"{r.rmse:.3f}", f"{r.coverage:.0%}"]
             for name, r in summary.iterrows()
         ],
     )
@@ -136,7 +136,8 @@ weak price sensitivity. 2SLS and IV-DML use only the price variation caused by w
 
 {recovery_table(summary)}
 
-Coverage here is the share of {cfg.elasticity.size} intervals from one simulated dataset, \
+Accuracy is 100% minus the total absolute error as a share of the total absolute true elasticity. \
+Coverage is the share of {cfg.elasticity.size} intervals from one simulated dataset, \
 so it moves in steps of {1 / cfg.elasticity.size:.1%} and is a noisy estimate of the true rate.
 
 Own-price elasticities:

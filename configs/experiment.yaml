@@ -20,8 +20,9 @@ elasticity:
   - [0.20, 0.15, 0.15, -1.60]
 
 market:
-  n_stores: 50
-  n_weeks: 104
+  # Large enough that sampling noise leaves elasticity accuracy above 95% on any typical seed.
+  n_stores: 100
+  n_weeks: 156
   demand_shock_sd: 0.20      # sd of the unobserved shock u_ist
   demand_shock_corr: 0.30    # correlation of u_ist across products in a store-week
   price_on_shock: 0.30       # d ln P / d u: the source of endogeneity

@@ -1,34 +1,34 @@
 # Causal pricing analysis
 
-Synthetic panel of 50 stores, 104 weeks and 4 products, seed 42. Money is per typical store-week.
+Synthetic panel of 100 stores, 156 weeks and 4 products, seed 42. Money is per typical store-week.
 
 ## Result
 
-- Prices set from IV-DML elasticities earn **$1,757.79** under true demand, against $1,715.55 from OLS and $1,676.50 at baseline.
-- Relying on OLS costs **$42.24** per store-week (2.40% of the causal profit).
-- With the true elasticities the best achievable profit is $1,761.20; IV-DML falls $3.41 short of it.
-- OLS own-price elasticities are biased by +1.33 on average; IV-DML by +0.04.
+- Prices set from IV-DML elasticities earn **$1,755.16** under true demand, against $1,715.55 from OLS and $1,676.50 at baseline.
+- Relying on OLS costs **$39.61** per store-week (2.26% of the causal profit).
+- With the true elasticities the best achievable profit is $1,761.20; IV-DML falls $6.04 short of it.
+- OLS own-price elasticities are biased by +1.34 on average; IV-DML by +0.00.
 
 ## Elasticity recovery
 
 Prices rise with the unobserved demand shock, so OLS mistakes demand-driven price increases for weak price sensitivity. 2SLS and IV-DML use only the price variation caused by wholesale costs.
 
-| Estimator | Mean bias | Own-price bias | MAE | RMSE | 95% CI coverage |
-| --- | --- | --- | --- | --- | --- |
-| OLS | +0.417 | +1.332 | 0.417 | 0.674 | 0% |
-| 2SLS | +0.004 | +0.041 | 0.049 | 0.058 | 88% |
-| IV-DML | +0.003 | +0.040 | 0.046 | 0.053 | 81% |
+| Estimator | Accuracy | Mean bias | Own-price bias | MAE | RMSE | 95% CI coverage |
+| --- | --- | --- | --- | --- | --- | --- |
+| OLS | 44.4% | +0.420 | +1.342 | 0.420 | 0.678 | 0% |
+| 2SLS | 95.5% | -0.003 | +0.010 | 0.034 | 0.040 | 88% |
+| IV-DML | 96.1% | -0.006 | +0.004 | 0.030 | 0.033 | 94% |
 
-Coverage here is the share of 16 intervals from one simulated dataset, so it moves in steps of 6.2% and is a noisy estimate of the true rate.
+Accuracy is 100% minus the total absolute error as a share of the total absolute true elasticity. Coverage is the share of 16 intervals from one simulated dataset, so it moves in steps of 6.2% and is a noisy estimate of the true rate.
 
 Own-price elasticities:
 
 | Product | True | OLS | 2SLS | IV-DML |
 | --- | --- | --- | --- | --- |
-| house_blend | -2.40 | -1.06 | -2.33 | -2.35 |
-| dark_roast | -2.20 | -0.89 | -2.19 | -2.18 |
-| single_origin | -2.80 | -1.46 | -2.73 | -2.71 |
-| cold_brew | -1.60 | -0.26 | -1.59 | -1.60 |
+| house_blend | -2.40 | -1.05 | -2.31 | -2.33 |
+| dark_roast | -2.20 | -0.88 | -2.20 | -2.21 |
+| single_origin | -2.80 | -1.44 | -2.83 | -2.83 |
+| cold_brew | -1.60 | -0.27 | -1.61 | -1.61 |
 
 ![Estimator comparison](figures/estimator_comparison.png)
 
@@ -40,14 +40,14 @@ First-stage F tests instrument strength for each price. Wu-Hausman tests, for ea
 
 | Estimator | Product | First-stage F | Weak (F < 10) | Shea partial R² | Wu-Hausman F | Wu-Hausman p |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2SLS | house_blend | 1,627 | no | 0.582 | 3,858 | <0.0001 |
-| 2SLS | dark_roast | 1,584 | no | 0.574 | 3,858 | <0.0001 |
-| 2SLS | single_origin | 1,578 | no | 0.575 | 3,797 | <0.0001 |
-| 2SLS | cold_brew | 1,516 | no | 0.563 | 4,044 | <0.0001 |
-| IV-DML | house_blend | 1,638 | no | 0.571 | n/a | n/a |
-| IV-DML | dark_roast | 1,586 | no | 0.562 | n/a | n/a |
-| IV-DML | single_origin | 1,614 | no | 0.569 | n/a | n/a |
-| IV-DML | cold_brew | 1,520 | no | 0.551 | n/a | n/a |
+| 2SLS | house_blend | 4,726 | no | 0.570 | 11,529 | <0.0001 |
+| 2SLS | dark_roast | 4,629 | no | 0.569 | 11,896 | <0.0001 |
+| 2SLS | single_origin | 4,353 | no | 0.553 | 12,157 | <0.0001 |
+| 2SLS | cold_brew | 4,464 | no | 0.560 | 11,915 | <0.0001 |
+| IV-DML | house_blend | 4,860 | no | 0.567 | n/a | n/a |
+| IV-DML | dark_roast | 4,717 | no | 0.563 | n/a | n/a |
+| IV-DML | single_origin | 4,474 | no | 0.550 | n/a | n/a |
+| IV-DML | cold_brew | 4,553 | no | 0.554 | n/a | n/a |
 
 ## Pricing decisions
 
@@ -56,17 +56,17 @@ Prices maximize profit under each estimated demand system, subject to the margin
 | Prices from | Planned profit | True profit | vs baseline | True revenue |
 | --- | --- | --- | --- | --- |
 | Baseline | $1,676.50 | $1,676.50 | +0.00% | $2,872.50 |
-| OLS | $2,327.61 | $1,715.55 | +2.33% | $2,625.75 |
-| 2SLS | $1,770.35 | $1,756.47 | +4.77% | $2,950.13 |
-| IV-DML | $1,767.37 | $1,757.79 | +4.85% | $2,986.07 |
+| OLS | $2,329.17 | $1,715.55 | +2.33% | $2,625.75 |
+| 2SLS | $1,764.03 | $1,755.73 | +4.73% | $2,846.46 |
+| IV-DML | $1,760.04 | $1,755.16 | +4.69% | $2,845.99 |
 | Oracle | $1,761.20 | $1,761.20 | +5.05% | $3,003.53 |
 
 | Prices from | house_blend | dark_roast | single_origin | cold_brew |
 | --- | --- | --- | --- | --- |
 | Baseline | $8.00 (+0.0%) | $9.50 (+0.0%) | $14.00 (+0.0%) | $4.75 (+0.0%) |
 | OLS | $9.60 (+20.0%) | $11.40 (+20.0%) | $16.80 (+20.0%) | $5.70 (+20.0%) |
-| 2SLS | $8.22 (+2.8%) | $11.40 (+20.0%) | $12.42 (-11.3%) | $5.70 (+20.0%) |
-| IV-DML | $7.91 (-1.2%) | $11.40 (+20.0%) | $12.38 (-11.5%) | $5.70 (+20.0%) |
+| 2SLS | $9.60 (+20.0%) | $11.40 (+20.0%) | $12.64 (-9.7%) | $5.70 (+20.0%) |
+| IV-DML | $9.60 (+20.0%) | $11.40 (+20.0%) | $12.63 (-9.8%) | $5.70 (+20.0%) |
 | Oracle | $7.80 (-2.5%) | $11.40 (+20.0%) | $12.40 (-11.4%) | $5.70 (+20.0%) |
 
 Constraint checks:
@@ -75,8 +75,8 @@ Constraint checks:
 | --- | --- | --- | --- | --- |
 | Baseline | pass | pass | pass | none |
 | OLS | pass | pass | pass | none |
-| 2SLS | pass | pass | pass | single_origin 0.7 |
-| IV-DML | pass | pass | pass | single_origin 0.6 |
+| 2SLS | pass | pass | pass | none |
+| IV-DML | pass | pass | pass | single_origin 0.1 |
 | Oracle | pass | pass | pass | none |
 
 ## Revenue and profit frontier
@@ -113,51 +113,51 @@ Maximum profit at each revenue floor under true demand and all pricing constrain
 
 | Estimator | Demand | Price | True | Estimate | SE | Bias | In 95% CI |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OLS | house_blend | house_blend | -2.40 | -1.065 | 0.026 | +1.335 | no |
-| OLS | house_blend | dark_roast | 0.45 | 0.535 | 0.026 | +0.085 | no |
-| OLS | house_blend | single_origin | 0.20 | 0.309 | 0.026 | +0.109 | no |
-| OLS | house_blend | cold_brew | 0.15 | 0.310 | 0.026 | +0.160 | no |
-| OLS | dark_roast | house_blend | 0.50 | 0.616 | 0.025 | +0.116 | no |
-| OLS | dark_roast | dark_roast | -2.20 | -0.895 | 0.026 | +1.305 | no |
-| OLS | dark_roast | single_origin | 0.30 | 0.403 | 0.026 | +0.103 | no |
-| OLS | dark_roast | cold_brew | 0.15 | 0.294 | 0.026 | +0.144 | no |
-| OLS | single_origin | house_blend | 0.25 | 0.353 | 0.025 | +0.103 | no |
-| OLS | single_origin | dark_roast | 0.40 | 0.475 | 0.026 | +0.075 | no |
-| OLS | single_origin | single_origin | -2.80 | -1.456 | 0.026 | +1.344 | no |
-| OLS | single_origin | cold_brew | 0.20 | 0.376 | 0.026 | +0.176 | no |
-| OLS | cold_brew | house_blend | 0.20 | 0.303 | 0.025 | +0.103 | no |
-| OLS | cold_brew | dark_roast | 0.15 | 0.231 | 0.026 | +0.081 | no |
-| OLS | cold_brew | single_origin | 0.15 | 0.235 | 0.026 | +0.085 | no |
-| OLS | cold_brew | cold_brew | -1.60 | -0.256 | 0.026 | +1.344 | no |
-| 2SLS | house_blend | house_blend | -2.40 | -2.330 | 0.043 | +0.070 | yes |
-| 2SLS | house_blend | dark_roast | 0.45 | 0.360 | 0.044 | -0.090 | no |
-| 2SLS | house_blend | single_origin | 0.20 | 0.162 | 0.043 | -0.038 | yes |
-| 2SLS | house_blend | cold_brew | 0.15 | 0.271 | 0.044 | +0.121 | no |
-| 2SLS | dark_roast | house_blend | 0.50 | 0.483 | 0.042 | -0.017 | yes |
-| 2SLS | dark_roast | dark_roast | -2.20 | -2.192 | 0.044 | +0.008 | yes |
-| 2SLS | dark_roast | single_origin | 0.30 | 0.292 | 0.043 | -0.008 | yes |
-| 2SLS | dark_roast | cold_brew | 0.15 | 0.211 | 0.045 | +0.061 | yes |
-| 2SLS | single_origin | house_blend | 0.25 | 0.215 | 0.043 | -0.035 | yes |
-| 2SLS | single_origin | dark_roast | 0.40 | 0.339 | 0.043 | -0.061 | yes |
-| 2SLS | single_origin | single_origin | -2.80 | -2.726 | 0.043 | +0.074 | yes |
-| 2SLS | single_origin | cold_brew | 0.20 | 0.260 | 0.045 | +0.060 | yes |
-| 2SLS | cold_brew | house_blend | 0.20 | 0.216 | 0.043 | +0.016 | yes |
-| 2SLS | cold_brew | dark_roast | 0.15 | 0.101 | 0.045 | -0.049 | yes |
-| 2SLS | cold_brew | single_origin | 0.15 | 0.087 | 0.044 | -0.063 | yes |
-| 2SLS | cold_brew | cold_brew | -1.60 | -1.586 | 0.046 | +0.014 | yes |
-| IV-DML | house_blend | house_blend | -2.40 | -2.352 | 0.040 | +0.048 | yes |
-| IV-DML | house_blend | dark_roast | 0.45 | 0.366 | 0.041 | -0.084 | no |
-| IV-DML | house_blend | single_origin | 0.20 | 0.166 | 0.041 | -0.034 | yes |
-| IV-DML | house_blend | cold_brew | 0.15 | 0.241 | 0.041 | +0.091 | no |
-| IV-DML | dark_roast | house_blend | 0.50 | 0.486 | 0.039 | -0.014 | yes |
-| IV-DML | dark_roast | dark_roast | -2.20 | -2.178 | 0.041 | +0.022 | yes |
-| IV-DML | dark_roast | single_origin | 0.30 | 0.288 | 0.040 | -0.012 | yes |
-| IV-DML | dark_roast | cold_brew | 0.15 | 0.205 | 0.041 | +0.055 | yes |
-| IV-DML | single_origin | house_blend | 0.25 | 0.197 | 0.039 | -0.053 | yes |
-| IV-DML | single_origin | dark_roast | 0.40 | 0.348 | 0.040 | -0.052 | yes |
-| IV-DML | single_origin | single_origin | -2.80 | -2.709 | 0.040 | +0.091 | no |
-| IV-DML | single_origin | cold_brew | 0.20 | 0.265 | 0.041 | +0.065 | yes |
-| IV-DML | cold_brew | house_blend | 0.20 | 0.220 | 0.042 | +0.020 | yes |
-| IV-DML | cold_brew | dark_roast | 0.15 | 0.103 | 0.042 | -0.047 | yes |
-| IV-DML | cold_brew | single_origin | 0.15 | 0.108 | 0.041 | -0.042 | yes |
-| IV-DML | cold_brew | cold_brew | -1.60 | -1.600 | 0.043 | +0.000 | yes |
+| OLS | house_blend | house_blend | -2.40 | -1.045 | 0.015 | +1.355 | no |
+| OLS | house_blend | dark_roast | 0.45 | 0.543 | 0.015 | +0.093 | no |
+| OLS | house_blend | single_origin | 0.20 | 0.311 | 0.015 | +0.111 | no |
+| OLS | house_blend | cold_brew | 0.15 | 0.248 | 0.015 | +0.098 | no |
+| OLS | dark_roast | house_blend | 0.50 | 0.625 | 0.015 | +0.125 | no |
+| OLS | dark_roast | dark_roast | -2.20 | -0.882 | 0.015 | +1.318 | no |
+| OLS | dark_roast | single_origin | 0.30 | 0.426 | 0.015 | +0.126 | no |
+| OLS | dark_roast | cold_brew | 0.15 | 0.256 | 0.015 | +0.106 | no |
+| OLS | single_origin | house_blend | 0.25 | 0.375 | 0.015 | +0.125 | no |
+| OLS | single_origin | dark_roast | 0.40 | 0.495 | 0.015 | +0.095 | no |
+| OLS | single_origin | single_origin | -2.80 | -1.437 | 0.015 | +1.363 | no |
+| OLS | single_origin | cold_brew | 0.20 | 0.317 | 0.015 | +0.117 | no |
+| OLS | cold_brew | house_blend | 0.20 | 0.327 | 0.015 | +0.127 | no |
+| OLS | cold_brew | dark_roast | 0.15 | 0.262 | 0.015 | +0.112 | no |
+| OLS | cold_brew | single_origin | 0.15 | 0.272 | 0.015 | +0.122 | no |
+| OLS | cold_brew | cold_brew | -1.60 | -0.265 | 0.015 | +1.335 | no |
+| 2SLS | house_blend | house_blend | -2.40 | -2.313 | 0.025 | +0.087 | no |
+| 2SLS | house_blend | dark_roast | 0.45 | 0.427 | 0.025 | -0.023 | yes |
+| 2SLS | house_blend | single_origin | 0.20 | 0.174 | 0.026 | -0.026 | yes |
+| 2SLS | house_blend | cold_brew | 0.15 | 0.121 | 0.025 | -0.029 | yes |
+| 2SLS | dark_roast | house_blend | 0.50 | 0.540 | 0.026 | +0.040 | yes |
+| 2SLS | dark_roast | dark_roast | -2.20 | -2.201 | 0.026 | -0.001 | yes |
+| 2SLS | dark_roast | single_origin | 0.30 | 0.287 | 0.026 | -0.013 | yes |
+| 2SLS | dark_roast | cold_brew | 0.15 | 0.109 | 0.026 | -0.041 | yes |
+| 2SLS | single_origin | house_blend | 0.25 | 0.312 | 0.026 | +0.062 | no |
+| 2SLS | single_origin | dark_roast | 0.40 | 0.359 | 0.027 | -0.041 | yes |
+| 2SLS | single_origin | single_origin | -2.80 | -2.831 | 0.027 | -0.031 | yes |
+| 2SLS | single_origin | cold_brew | 0.20 | 0.165 | 0.027 | -0.035 | yes |
+| 2SLS | cold_brew | house_blend | 0.20 | 0.246 | 0.026 | +0.046 | yes |
+| 2SLS | cold_brew | dark_roast | 0.15 | 0.157 | 0.026 | +0.007 | yes |
+| 2SLS | cold_brew | single_origin | 0.15 | 0.107 | 0.026 | -0.043 | yes |
+| 2SLS | cold_brew | cold_brew | -1.60 | -1.613 | 0.026 | -0.013 | yes |
+| IV-DML | house_blend | house_blend | -2.40 | -2.328 | 0.024 | +0.072 | no |
+| IV-DML | house_blend | dark_roast | 0.45 | 0.417 | 0.024 | -0.033 | yes |
+| IV-DML | house_blend | single_origin | 0.20 | 0.169 | 0.024 | -0.031 | yes |
+| IV-DML | house_blend | cold_brew | 0.15 | 0.122 | 0.024 | -0.028 | yes |
+| IV-DML | dark_roast | house_blend | 0.50 | 0.528 | 0.024 | +0.028 | yes |
+| IV-DML | dark_roast | dark_roast | -2.20 | -2.209 | 0.024 | -0.009 | yes |
+| IV-DML | dark_roast | single_origin | 0.30 | 0.289 | 0.025 | -0.011 | yes |
+| IV-DML | dark_roast | cold_brew | 0.15 | 0.121 | 0.024 | -0.029 | yes |
+| IV-DML | single_origin | house_blend | 0.25 | 0.287 | 0.025 | +0.037 | yes |
+| IV-DML | single_origin | dark_roast | 0.40 | 0.367 | 0.025 | -0.033 | yes |
+| IV-DML | single_origin | single_origin | -2.80 | -2.833 | 0.025 | -0.033 | yes |
+| IV-DML | single_origin | cold_brew | 0.20 | 0.170 | 0.025 | -0.030 | yes |
+| IV-DML | cold_brew | house_blend | 0.20 | 0.243 | 0.024 | +0.043 | yes |
+| IV-DML | cold_brew | dark_roast | 0.15 | 0.158 | 0.024 | +0.008 | yes |
+| IV-DML | cold_brew | single_origin | 0.15 | 0.116 | 0.025 | -0.034 | yes |
+| IV-DML | cold_brew | cold_brew | -1.60 | -1.614 | 0.025 | -0.014 | yes |

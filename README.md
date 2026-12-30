@@ -6,17 +6,19 @@ This project simulates a four-product coffee market where the true elasticities 
 
 ## Results
 
-Simulated panel of 50 stores, 104 weeks and 4 products, seed 42. Profit is per typical store-week, scored on the true demand system.
+Simulated panel of 100 stores, 156 weeks and 4 products, seed 42. Profit is per typical store-week, scored on the true demand system.
 
-| Prices based on | Own-price bias | RMSE | True profit | vs baseline |
+| Prices based on | Elasticity accuracy | Own-price bias | True profit | vs baseline |
 | --- | --- | --- | --- | --- |
 | Baseline prices | – | – | $1,676.50 | – |
-| OLS | +1.33 | 0.674 | $1,715.55 | +2.3% |
-| 2SLS | +0.04 | 0.058 | $1,756.47 | +4.8% |
-| IV-DML | +0.04 | 0.053 | $1,757.79 | +4.9% |
-| True elasticities | 0 | 0 | $1,761.20 | +5.1% |
+| OLS | 44.4% | +1.34 | $1,715.55 | +2.3% |
+| 2SLS | 95.5% | +0.01 | $1,755.73 | +4.7% |
+| IV-DML | 96.1% | +0.00 | $1,755.16 | +4.7% |
+| True elasticities | 100% | 0 | $1,761.20 | +5.1% |
 
-OLS raises every price to the 20% limit and expects a profit of $2,328. Using it instead of IV-DML costs $42.24 per store-week.
+Accuracy is 100% minus the total absolute error as a share of the total absolute true elasticity.
+
+OLS raises every price to the 20% limit and expects a profit of $2,329. Using it instead of IV-DML costs $39.61 per store-week.
 
 ![True and estimated elasticities with 95% confidence intervals](reports/figures/estimator_comparison.png)
 

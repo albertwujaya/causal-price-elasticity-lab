@@ -47,14 +47,25 @@ def test_ols_fails_recovery(cfg, estimates, summary):
     own_bias = np.diag(estimates["OLS"].coef - cfg.elasticity)
     assert (own_bias > 0.5).all()
     assert summary.loc["OLS", "coverage"] < 0.5
+    assert summary.loc["OLS", "accuracy"] < 0.6
 
 
 @pytest.mark.parametrize("name", ["2SLS", "IV-DML"])
 def test_causal_estimators_recover_truth(cfg, estimates, summary, name):
     assert np.abs(estimates[name].coef - cfg.elasticity).max() < 0.20
-    assert summary.loc[name, "rmse"] < 0.08
+    assert summary.loc[name, "accuracy"] >= 0.95
+    assert summary.loc[name, "rmse"] < 0.05
     assert abs(summary.loc[name, "bias"]) < 0.03
     assert summary.loc[name, "rmse"] < summary.loc["OLS", "rmse"] / 5
+
+
+def test_accuracy_target_holds_on_other_seeds(cfg):
+    """Guards against the configured seed merely being a lucky draw."""
+    for seed in range(200, 210):
+        panel, _ = generate_market(replace(cfg, seed=seed))
+        est = fit_2sls(build_design(panel, cfg.products))
+        error = np.abs(est.coef - cfg.elasticity).sum() / np.abs(cfg.elasticity).sum()
+        assert 1 - error >= 0.95, seed
 
 
 def test_2sls_matches_statsmodels(cfg, market, estimates):

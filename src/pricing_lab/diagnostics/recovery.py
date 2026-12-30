@@ -32,10 +32,14 @@ def coefficient_table(
 
 
 def recovery_summary(coefs: pd.DataFrame) -> pd.DataFrame:
-    """Mean bias, MAE, RMSE and 95% CI coverage per estimator, plus own-price bias."""
+    """Accuracy, bias, MAE, RMSE and 95% CI coverage per estimator.
+
+    Accuracy is 1 - sum|estimate - true| / sum|true| over the whole elasticity matrix.
+    """
     return pd.DataFrame(
         {
             name: {
+                "accuracy": 1 - g["bias"].abs().sum() / g["true"].abs().sum(),
                 "bias": g["bias"].mean(),
                 "own_bias": g.loc[g["own"], "bias"].mean(),
                 "mae": g["bias"].abs().mean(),
